@@ -1,0 +1,13 @@
+model,scenario,mean_top1,mean_2nd,mean_3rd,mean_nonzero,top1_changed,top3_set_changed,top3_order_changed,true_in_top3,log_loss,brier
+KNN (main),repeat_true_crop,0.9674,0.0307,0.0019,1.1386,0.0136,0.0,0.0159,0.9977,0.0839,0.0343
+KNN (main),random_previous,0.9674,0.0307,0.0019,1.1386,0.0,0.0,0.0,0.9977,0.0839,0.0343
+Random Forest,repeat_true_crop,0.9565,0.029,0.0078,2.9591,0.0068,0.0273,0.0636,1.0,0.0516,0.015
+Random Forest,random_previous,0.9565,0.029,0.0078,2.9591,0.0023,0.05,0.0864,1.0,0.0516,0.015
+Logistic Regression,repeat_true_crop,0.8445,0.0898,0.0293,6.9591,0.025,0.0568,0.1023,1.0,0.1998,0.0735
+Logistic Regression,random_previous,0.8445,0.0898,0.0293,6.9591,0.0023,0.075,0.1023,1.0,0.1998,0.0735
+Decision Tree,repeat_true_crop,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.9795,0.2826,0.0409
+Decision Tree,random_previous,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.9795,0.2826,0.0409
+Naive Bayes,repeat_true_crop,0.9919,0.008,0.0001,1.15,0.0068,0.0045,0.0159,1.0,0.0156,0.0096
+Naive Bayes,random_previous,0.9919,0.008,0.0001,1.15,0.0,0.0091,0.0114,1.0,0.0156,0.0096
+KNN blended (app score),repeat_true_crop,0.7626,0.093,0.0374,15.1591,0.0295,0.075,0.1318,1.0,0.2959,0.0955
+KNN blended (app score),random_previous,0.7626,0.093,0.0374,15.1591,0.0023,0.0977,0.1227,1.0,0.2959,0.0955

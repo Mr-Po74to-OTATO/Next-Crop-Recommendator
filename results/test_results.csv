@@ -1,0 +1,6 @@
+model,accuracy,macro_f1,top3_accuracy,fit_seconds,predict_ms_per_row
+KNN (main),0.981818,0.98169,0.997727,0.004537,0.02977
+Random Forest,0.995455,0.995452,1.0,0.338644,0.07136
+Logistic Regression,0.972727,0.972464,1.0,0.031137,0.013565
+Decision Tree,0.979545,0.979423,0.981818,0.008018,0.012246
+Naive Bayes,0.995455,0.995443,1.0,0.004007,0.015055

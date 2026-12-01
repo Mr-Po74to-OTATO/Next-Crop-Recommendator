@@ -1,0 +1,26 @@
+model,fold,accuracy,macro_f1,top3_accuracy
+KNN (main),1,0.991477,0.991469,1.0
+KNN (main),2,0.980114,0.980337,1.0
+KNN (main),3,0.957386,0.956718,0.991477
+KNN (main),4,0.974432,0.97424,1.0
+KNN (main),5,0.974432,0.974434,0.997159
+Random Forest,1,1.0,1.0,1.0
+Random Forest,2,0.997159,0.997156,1.0
+Random Forest,3,0.988636,0.988592,1.0
+Random Forest,4,0.988636,0.988558,1.0
+Random Forest,5,0.994318,0.994318,1.0
+Logistic Regression,1,0.965909,0.96563,1.0
+Logistic Regression,2,0.957386,0.956699,0.994318
+Logistic Regression,3,0.96875,0.968223,0.997159
+Logistic Regression,4,0.971591,0.971396,1.0
+Logistic Regression,5,0.977273,0.97717,1.0
+Decision Tree,1,0.994318,0.994313,0.994318
+Decision Tree,2,0.977273,0.977309,0.977273
+Decision Tree,3,0.988636,0.988558,0.988636
+Decision Tree,4,0.988636,0.988634,0.991477
+Decision Tree,5,0.977273,0.9773,0.980114
+Naive Bayes,1,1.0,1.0,1.0
+Naive Bayes,2,0.997159,0.997156,1.0
+Naive Bayes,3,0.988636,0.988592,1.0
+Naive Bayes,4,0.991477,0.991452,1.0
+Naive Bayes,5,0.997159,0.997156,1.0
