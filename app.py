@@ -39,6 +39,11 @@ SLIDERS = {
     "rainfall": ("Rainfall (mm)", 1.0),
 }
 
+def _sync(src: str, dst: str) -> None:
+    """Copy the value from the widget the user changed to its partner."""
+    st.session_state[dst] = st.session_state[src]
+
+
 # ---------------- Sidebar: inputs ----------------
 with st.sidebar:
     st.header("Field readings")
@@ -49,9 +54,18 @@ with st.sidebar:
         lo = math.floor(train_X[f].min() * d) / d
         hi = math.ceil(train_X[f].max() * d) / d
         default = round(min(max(medians.loc["maize", f], lo), hi), 0 if d == 1 else 1)
-        inputs[f] = st.slider(label, float(lo), float(hi), float(default), step,
-                              help=f"Dataset range: {train_X[f].min():g} to "
-                                   f"{train_X[f].max():g}")
+        # A slider and a text field share one value: changing either updates the other.
+        sk, nk = f"{f}_slider", f"{f}_text"
+        if sk not in st.session_state:
+            st.session_state[sk] = st.session_state[nk] = float(default)
+        st.slider(label, float(lo), float(hi), step=step, key=sk,
+                  on_change=_sync, args=(sk, nk),
+                  help=f"Dataset range: {train_X[f].min():g} to {train_X[f].max():g}")
+        st.number_input(f"{label}, typed value", float(lo), float(hi), step=step,
+                        key=nk, on_change=_sync, args=(nk, sk),
+                        format="%.0f" if step == 1 else "%.1f",
+                        label_visibility="collapsed")
+        inputs[f] = st.session_state[sk]
     st.divider()
     crops = sorted(CROP_RULES.index)
     previous = st.selectbox("Previous crop on this plot",
