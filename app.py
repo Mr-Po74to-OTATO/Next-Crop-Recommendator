@@ -6,7 +6,7 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-from recommender import CROP_RULES, apply_rotation, knn_scores, reason
+from recommender import ANNUAL_CROPS, CROP_RULES, apply_rotation, knn_scores, reason
 
 MODEL_PATH = Path(__file__).parent / "model" / "knn_pipeline.joblib"
 
@@ -67,9 +67,10 @@ with st.sidebar:
                         label_visibility="collapsed")
         inputs[f] = st.session_state[sk]
     st.divider()
-    crops = sorted(CROP_RULES.index)
-    previous = st.selectbox("Previous crop on this plot",
-                            ["(none / new plot)"] + crops)
+    previous = st.selectbox(
+        "Previous crop on this plot", ["(none / new plot)"] + ANNUAL_CROPS,
+        help="Seasonal (annual) crops only. Orchards and plantation crops are "
+             "not rotated each season, so they are not listed here.")
     previous = None if previous.startswith("(") else previous
     go = st.button("Get recommendation", type="primary", width="stretch")
 
@@ -98,7 +99,7 @@ for i, (col, (crop, score)) in enumerate(zip(cols, top3.items()), start=1):
     if r.legume:
         tags.append("legume")
     if r.perennial:
-        tags.append("perennial")
+        tags.append("long-term planting (years)")
     with col:
         with st.container(border=True):
             st.markdown(f"### {i}. {crop.title()}")
@@ -130,9 +131,6 @@ if previous:
     if moved_up:
         msgs.append("Now in the top 3 after re-ranking: "
                     + ", ".join(c.title() for c in moved_up) + ".")
-    if CROP_RULES.loc[previous].perennial:
-        msgs.append(f"{previous.title()} is a perennial crop, so a full rotation is "
-                    "usually a long-term replanting decision.")
     if msgs:
         st.warning("**Rotation note.** " + " ".join(msgs))
     else:
@@ -171,7 +169,9 @@ with st.expander("About the model"):
         "nearest records, so the 2nd and 3rd suggestions are meaningful.\n"
         "- **Rotation:** rule-based soft adjustments (not learned from data): "
         "previous crop ×0.5, same family ×0.8, legume after non-legume ×1.15, "
-        "heavy feeder after legume ×1.10, then re-normalized.\n"
+        "heavy feeder after legume ×1.10, then re-normalized. Applies only when "
+        "the previous crop is an annual crop; orchards and plantations are not "
+        "rotated season to season.\n"
         "- Scores are high because the dataset is clean and idealized; real fields "
         "will be noisier."
     )

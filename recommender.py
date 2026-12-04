@@ -82,12 +82,19 @@ def knn_scores(bundle, X: pd.DataFrame) -> np.ndarray:
     return BLEND * vote + (1 - BLEND) * sim
 
 
+# Rotation covers annual-to-annual switches only. A perennial (orchard,
+# plantation) is not rotated each season: replacing it means clearing it.
+ANNUAL_CROPS = sorted(CROP_RULES.index[~CROP_RULES.perennial])
+
+
 def apply_rotation(scores: pd.Series, previous: str | None):
     """Apply soft rotation multipliers and re-normalise.
 
+    Only an annual previous crop triggers the rules; anything else
+    returns the scores unchanged.
     Returns (adjusted scores, {crop: [rule descriptions]}).
     """
-    if not previous or previous not in CROP_RULES.index:
+    if not previous or previous not in ANNUAL_CROPS:
         return scores, {}
     prev = CROP_RULES.loc[previous]
     adjusted, notes = scores.copy(), {}

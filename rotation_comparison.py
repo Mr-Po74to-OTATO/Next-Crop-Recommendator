@@ -1,6 +1,7 @@
 """How each model's scores behave under the soft rotation penalty.
 
 Run:  python rotation_comparison.py
+Previous crops are annual crops only (perennials are not rotated).
 Out:  results/rotation_rows.csv     one row per model x scenario x test row
       results/rotation_summary.csv  averages per model x scenario
 """
@@ -12,7 +13,7 @@ from sklearn.metrics import log_loss
 from sklearn.model_selection import train_test_split
 
 from compare_models import models
-from recommender import apply_rotation, knn_scores
+from recommender import ANNUAL_CROPS, apply_rotation, knn_scores
 from train_model import DATA, FEATURES, SEED, TARGET, load_and_validate
 
 OUT = Path(__file__).parent / "results"
@@ -36,7 +37,7 @@ def main():
 
     rows = []
     y_true = y_te.to_numpy()
-    random_prev = rng.choice(knn.classes_, size=len(y_te))
+    random_prev = rng.choice(ANNUAL_CROPS, size=len(y_te))
     for name, (classes, P) in score_sets.items():
         onehot = (y_true[:, None] == classes[None, :]).astype(float)
         calib.append({"model": name,
@@ -44,6 +45,8 @@ def main():
                       "brier": float(((P - onehot) ** 2).sum(axis=1).mean())})
         for scenario, prevs in [("repeat_true_crop", y_true), ("random_previous", random_prev)]:
             for i in range(len(P)):
+                if prevs[i] not in ANNUAL_CROPS:
+                    continue  # rotation applies to annual previous crops only
                 base = pd.Series(P[i], index=classes)
                 final, _ = apply_rotation(base, prevs[i])
                 b3 = base.nlargest(3)
